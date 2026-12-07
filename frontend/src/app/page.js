@@ -29,7 +29,7 @@ export default function HomePage() {
     <>
       <Navbar />
 
-      <main id="main-content" className="flex w-full flex-col gap-28 pb-24 sm:gap-36 sm:pb-32 lg:gap-44">
+      <main id="main-content" className="flex w-full flex-col gap-16 pb-16 sm:gap-20 sm:pb-20 lg:gap-24">
         <HeroSection />
 
         <Section id="about" label="About me">

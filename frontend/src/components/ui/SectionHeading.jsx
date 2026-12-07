@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export default function SectionHeading({ index, label, title, accent, subtitle, className }) {
   return (
-    <div className={cn("mb-10 sm:mb-14 max-w-3xl", className)}>
+    <div className={cn("mb-8 sm:mb-10 max-w-3xl", className)}>
       {(index || label) && (
         <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-[13px] text-periwinkle/80">
           {index && <span className="text-signal">{index}</span>}

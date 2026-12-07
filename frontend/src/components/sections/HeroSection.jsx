@@ -32,7 +32,7 @@ export default function HeroSection() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] w-full items-center px-4 pt-28 pb-16 sm:px-6 lg:px-8"
+      className="relative flex min-h-[85svh] w-full items-center px-4 pt-28 pb-6 sm:px-6 lg:px-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -108,14 +108,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => scrollToSection("about")}
-        aria-label="Scroll to About section"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[#5D6789] transition-colors hover:text-signal sm:flex cursor-pointer"
-      >
-        <span className="h-10 w-px bg-gradient-to-b from-transparent via-periwinkle/50 to-signal" />
-      </button>
     </section>
   );
 }
