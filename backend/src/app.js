@@ -3,12 +3,18 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import env from "./config/env.js";
+import { connectDB } from "./config/db.js";
 import healthRoutes from "./routes/health.routes.js";
 import contactRoutes from "./routes/contact.routes.js";
 import chatbotRoutes from "./routes/chatbot.routes.js";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
+
+// Render (and most hosts) put one proxy in front of the app. Trusting it lets
+// express-rate-limit read the real visitor IP from X-Forwarded-For instead of
+// rate-limiting everyone as the proxy's single IP.
+app.set("trust proxy", 1);
 
 // 1. Basic HTTP security headers with Helmet
 app.use(helmet());
@@ -58,9 +64,21 @@ const generalLimiter = rateLimit({
 });
 app.use("/api", generalLimiter);
 
-// 5. API Routes
-app.use("/api/health", healthRoutes);
-app.use("/api/contact", contactRoutes);
+// 5. Ensure MongoDB is connected for routes that need it.
+// connectDB() reuses an open connection, so this is cheap after the first call.
+// Needed on Vercel, where there is no long-running server to connect at startup.
+const ensureDB = async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+};
+
+// 6. API Routes
+app.use("/api/health", ensureDB, healthRoutes);
+app.use("/api/contact", ensureDB, contactRoutes);
 app.use("/api/chatbot", chatbotRoutes);
 
 // Root route friendly message
