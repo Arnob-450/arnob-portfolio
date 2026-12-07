@@ -2,14 +2,11 @@
 
 /**
  * Navbar.jsx
- * Responsive sticky navbar with active section observer and mobile menu:
- * - Desktop: Pill navigation with active section indicator and Download CV button
- * - Mobile: Hamburger toggle with accessible touch target (>=44px)
- * - Mobile Drawer: Smooth slide-down, active state, closes on selection or Escape key
- * - Locks background body scrolling when mobile drawer is open
+ * Fixed navbar with active-section highlighting, a scroll progress line,
+ * a Ctrl/⌘ K command palette trigger and an accessible mobile drawer.
  */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import navLinks from "@/data/navigation";
 import DownloadCVButton from "@/components/ui/DownloadCVButton";
 import { useScrolled } from "@/hooks/useScrolled";
@@ -17,142 +14,164 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { scrollToSection, cn } from "@/lib/utils";
 
 const sectionIds = navLinks.map((l) => l.id);
+const desktopIds = ["about", "skills", "projects", "journey", "contact"];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = useScrolled(15);
   const activeSection = useActiveSection(sectionIds);
+  const progressRef = useRef(null);
 
-  // Close menu and prevent scroll lock on unmount or navigation
   const handleNavClick = (e, href) => {
     e.preventDefault();
-    const id = href.replace("#", "");
-    scrollToSection(id);
+    scrollToSection(href.replace("#", ""));
     setMenuOpen(false);
   };
 
-  // Lock body scroll when mobile menu is open
+  // Scroll progress line, updated without React re-renders
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    let raf = 0;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
 
-  // Handle Escape key to close mobile drawer
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-      }
+    const onKey = (e) => {
+      if (e.key === "Escape" && menuOpen) setMenuOpen(false);
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
+
+  const openPalette = () => {
+    setMenuOpen(false);
+    window.dispatchEvent(new Event("open-command-palette"));
+  };
 
   return (
     <header
       role="banner"
       className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300 w-full",
+        "fixed inset-x-0 top-0 z-50 w-full transition-[background-color,padding,border-color] duration-300",
         scrolled || menuOpen
-          ? "bg-[#08090D]/95 backdrop-blur-md border-b border-[#232634] shadow-lg shadow-black/40 py-3"
-          : "bg-transparent py-4 sm:py-5"
+          ? "border-b border-[#1C2540] bg-ink/85 py-3 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent py-4 sm:py-5"
       )}
     >
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8 w-full"
+        className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Personal Branding / Logo */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "#home")}
-          className="group flex items-center gap-2 text-lg sm:text-xl font-bold tracking-tight text-white transition-transform hover:scale-105"
+          className="flex items-center gap-2 font-display text-lg font-bold text-white"
         >
-          <span className="flex items-center text-violet-400 font-mono text-base font-bold group-hover:text-cyan-400 transition-colors">
-            &lt;/&gt;
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-signal/40 bg-signal/10 font-mono text-xs text-signal">
+            TA
           </span>
-          <span className="text-white font-extrabold tracking-tight">Arnob</span>
+          <span>Arnob</span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-1.5 bg-[#0E101D]/80 border border-white/10 px-4 py-1.5 rounded-full backdrop-blur-xl shadow-lg shadow-black/30">
+        <ul className="hidden items-center gap-1 lg:flex" role="list">
           {navLinks
-            .filter((link) =>
-              ["home", "about", "skills", "certifications", "projects", "contact"].includes(link.id)
-            )
+            .filter((l) => desktopIds.includes(l.id))
             .map((link) => {
               const isActive = activeSection === link.id;
               return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "relative px-3.5 py-1 text-xs font-medium rounded-full transition-all duration-200",
-                    isActive
-                      ? "text-white bg-violet-600/30 border border-violet-500/40 shadow-sm"
-                      : "text-slate-400 hover:text-white hover:bg-white/5"
-                  )}
-                >
-                  {link.label}
-                </a>
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                      isActive ? "text-white" : "text-muted hover:text-white"
+                    )}
+                  >
+                    {link.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute left-1/2 -bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full bg-signal transition-opacity",
+                        isActive ? "opacity-100" : "opacity-0"
+                      )}
+                    />
+                  </a>
+                </li>
               );
             })}
-        </div>
+        </ul>
 
-        {/* Desktop Quick Download CV Action */}
-        <div className="hidden sm:flex items-center gap-3">
-          <DownloadCVButton
-            variant="secondary"
-            size="sm"
-            className="rounded-full border-white/15 bg-white/5 hover:bg-violet-600/20 hover:border-violet-500/50 text-white text-xs px-4 py-2 font-medium transition-all shadow-sm hover:shadow-violet-500/20"
-          />
-        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open command palette (Ctrl K)"
+            className="hidden items-center gap-2 rounded-full border border-periwinkle/20 px-3 py-2 text-xs text-muted transition-colors hover:border-signal/50 hover:text-white sm:inline-flex cursor-pointer"
+          >
+            <span>Search</span>
+            <kbd className="rounded border border-periwinkle/25 px-1.5 font-mono text-[10px] text-periwinkle">
+              Ctrl K
+            </kbd>
+          </button>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="flex lg:hidden flex-col justify-center items-center w-11 h-11 min-w-[44px] min-h-[44px] gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 cursor-pointer"
-        >
-          <span
-            className={cn(
-              "block h-0.5 w-5 rounded-full bg-current transition-all duration-300",
-              menuOpen && "translate-y-2 rotate-45"
-            )}
-          />
-          <span
-            className={cn(
-              "block h-0.5 w-5 rounded-full bg-current transition-all duration-300",
-              menuOpen && "opacity-0"
-            )}
-          />
-          <span
-            className={cn(
-              "block h-0.5 w-5 rounded-full bg-current transition-all duration-300",
-              menuOpen && "-translate-y-2 -rotate-45"
-            )}
-          />
-        </button>
+          <div className="hidden sm:block">
+            <DownloadCVButton size="sm" />
+          </div>
+
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((p) => !p)}
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-xl border border-periwinkle/20 text-[#C3CAE0] hover:text-white lg:hidden cursor-pointer"
+          >
+            <span className={cn("block h-0.5 w-5 rounded-full bg-current transition-transform duration-300", menuOpen && "translate-y-2 rotate-45")} />
+            <span className={cn("block h-0.5 w-5 rounded-full bg-current transition-opacity duration-300", menuOpen && "opacity-0")} />
+            <span className={cn("block h-0.5 w-5 rounded-full bg-current transition-transform duration-300", menuOpen && "-translate-y-2 -rotate-45")} />
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Scroll progress */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-periwinkle via-signal to-signal"
+          style={{ transform: "scaleX(0)" }}
+        />
+      </div>
+
       {menuOpen && (
         <div
           id="mobile-nav"
-          className="lg:hidden border-b border-zinc-800 bg-[#08090D]/98 backdrop-blur-2xl px-4 py-5 shadow-2xl animate-fade-in max-h-[calc(100dvh-65px)] overflow-y-auto"
+          className="max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-[#1C2540] bg-ink/98 px-4 py-5 backdrop-blur-2xl animate-fade-in lg:hidden"
         >
-          <ul className="flex flex-col gap-1.5" role="list">
+          <ul className="flex flex-col gap-1" role="list">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -162,22 +181,26 @@ export default function Navbar() {
                     onClick={(e) => handleNavClick(e, link.href)}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium transition-colors min-h-[44px]",
-                      isActive
-                        ? "bg-violet-500/15 text-violet-300 font-semibold border border-violet-500/30"
-                        : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/80"
+                      "flex min-h-[44px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                      isActive ? "bg-signal/10 text-signal" : "text-[#C3CAE0] hover:bg-white/5 hover:text-white"
                     )}
                   >
                     <span>{link.label}</span>
-                    {isActive && <span className="h-2 w-2 rounded-full bg-violet-400 animate-pulse" />}
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-signal" />}
                   </a>
                 </li>
               );
             })}
           </ul>
-
-          <div className="mt-4 pt-4 border-t border-zinc-800/80 flex justify-center">
-            <DownloadCVButton variant="secondary" size="md" className="w-full py-3 min-h-[44px]" />
+          <div className="mt-4 flex flex-col gap-3 border-t border-[#1C2540] pt-4">
+            <button
+              type="button"
+              onClick={openPalette}
+              className="min-h-[44px] rounded-xl border border-periwinkle/20 text-sm text-[#C3CAE0] cursor-pointer"
+            >
+              Search the site
+            </button>
+            <DownloadCVButton size="md" className="w-full" />
           </div>
         </div>
       )}

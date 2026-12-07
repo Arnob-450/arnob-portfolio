@@ -149,7 +149,7 @@ export default function ChatbotModal() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Close AI chat assistant" : "Open AI chat assistant"}
         aria-expanded={isOpen}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-tr from-violet-600 via-purple-600 to-cyan-500 shadow-xl shadow-violet-600/30 text-white transition-all duration-300 hover:scale-105 hover:shadow-violet-600/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-signal text-ink shadow-xl shadow-teal-600/30 transition-all duration-300 hover:scale-105 hover:shadow-teal-600/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 cursor-pointer"
       >
         {isOpen ? (
           /* Close Icon */
@@ -167,8 +167,8 @@ export default function ChatbotModal() {
               />
             </svg>
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-300" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-300" />
             </span>
           </div>
         )}
@@ -180,19 +180,19 @@ export default function ChatbotModal() {
           role="dialog"
           aria-modal="true"
           aria-label="AI Portfolio Assistant Window"
-          className="fixed bottom-18 sm:bottom-24 right-2 sm:right-6 z-50 flex h-[520px] max-h-[82dvh] w-[calc(100vw-16px)] sm:w-[400px] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-[#232634] bg-[#101119]/98 shadow-2xl shadow-black/80 backdrop-blur-xl animate-fade-in"
+          className="fixed bottom-18 sm:bottom-24 right-2 sm:right-6 z-50 flex h-[520px] max-h-[82dvh] w-[calc(100vw-16px)] sm:w-[400px] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-[#1C2540] bg-[#0F1629]/98 shadow-2xl shadow-black/80 backdrop-blur-xl animate-fade-in"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[#232634] bg-[#171923]/90 px-4 py-3.5">
+          <div className="flex items-center justify-between border-b border-[#1C2540] bg-[#172040]/90 px-4 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-violet-600 to-cyan-500 shadow-md shadow-violet-500/20 text-white font-bold text-sm">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-signal text-ink shadow-md shadow-teal-500/20 font-bold text-sm">
                 AI
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#101119] bg-emerald-400" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0F1629] bg-emerald-400" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-zinc-100 flex items-center gap-1.5">
                   <span>Arnob&apos;s Assistant</span>
-                  <span className="rounded bg-violet-500/10 px-1.5 py-0.2 text-[10px] font-semibold text-violet-300 border border-violet-500/20">
+                  <span className="rounded bg-teal-500/10 px-1.5 py-0.2 text-[10px] font-semibold text-teal-300 border border-teal-500/20">
                     Gemini
                   </span>
                 </h3>
@@ -204,7 +204,7 @@ export default function ChatbotModal() {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close chat window"
-              className="rounded-lg p-1.5 text-zinc-400 hover:bg-[#1C1E2B] hover:text-white transition-colors"
+              className="rounded-lg p-1.5 text-zinc-400 hover:bg-[#172040] hover:text-white transition-colors"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -221,8 +221,8 @@ export default function ChatbotModal() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm ${
                       isUser
-                        ? "bg-violet-600 text-white rounded-br-xs"
-                        : "bg-[#171923] border border-[#232634] text-zinc-200 rounded-bl-xs"
+                        ? "bg-signal text-ink rounded-br-xs"
+                        : "bg-[#172040] border border-[#1C2540] text-zinc-200 rounded-bl-xs"
                     }`}
                   >
                     <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -236,9 +236,9 @@ export default function ChatbotModal() {
             {isLoading && (
               <div className="flex items-start">
                 <div className="rounded-2xl rounded-bl-xs bg-zinc-900 border border-zinc-800/90 px-4 py-3 text-zinc-400 flex items-center gap-1.5 shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-violet-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="h-2 w-2 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="h-2 w-2 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+                  <span className="h-2 w-2 rounded-full bg-teal-400 animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="h-2 w-2 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="h-2 w-2 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             )}
@@ -265,7 +265,7 @@ export default function ChatbotModal() {
                   type="button"
                   disabled={isLoading}
                   onClick={() => handleSendMessage(question)}
-                  className="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-[11px] text-zinc-300 hover:text-white hover:border-violet-500/40 hover:bg-zinc-800 transition-all duration-150 disabled:opacity-50"
+                  className="rounded-full border border-zinc-800 bg-zinc-900/90 px-3 py-1 text-[11px] text-zinc-300 hover:text-white hover:border-teal-500/40 hover:bg-zinc-800 transition-all duration-150 disabled:opacity-50"
                 >
                   {question}
                 </button>
@@ -291,14 +291,14 @@ export default function ChatbotModal() {
                 placeholder="Ask about Arnob's skills, projects..."
                 disabled={isLoading}
                 maxLength={500}
-                className="flex-1 rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-colors focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
+                className="flex-1 rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-colors focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
               />
 
               <button
                 type="submit"
                 disabled={!inputMessage.trim() || isLoading}
                 aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white shadow-md shadow-violet-600/20 transition-all hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-signal text-ink shadow-md shadow-teal-600/20 transition-all hover:bg-teal-200 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />

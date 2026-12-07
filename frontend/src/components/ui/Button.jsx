@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "bg-violet-500 text-white hover:bg-violet-600 focus-visible:ring-violet-500",
+    "bg-signal text-ink hover:bg-teal-200 focus-visible:ring-teal-500",
   secondary:
-    "bg-transparent border border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 focus-visible:ring-cyan-400",
+    "bg-transparent border border-indigo-400 text-indigo-400 hover:bg-indigo-400/10 focus-visible:ring-indigo-400",
   ghost:
     "bg-transparent text-zinc-400 hover:text-white hover:bg-zinc-800 focus-visible:ring-zinc-400",
 };

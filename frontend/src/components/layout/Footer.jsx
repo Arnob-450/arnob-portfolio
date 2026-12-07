@@ -25,10 +25,10 @@ export default function Footer() {
   return (
     <footer
       role="contentinfo"
-      className="border-t border-[#232634] bg-[#08090D] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 text-zinc-400 w-full"
+      className="border-t border-[#1C2540] bg-[#0A0F1F] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 text-zinc-400 w-full"
     >
       <div className="w-full max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 pb-8 sm:pb-10 border-b border-[#232634]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 pb-8 sm:pb-10 border-b border-[#1C2540]">
           {/* Brand & Bio Column */}
           <div className="sm:col-span-2 md:col-span-5 space-y-3 text-center sm:text-left">
             <a
@@ -36,7 +36,7 @@ export default function Footer() {
               onClick={(e) => handleLinkClick(e, "#home")}
               className="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-white hover:scale-105 transition-transform"
             >
-              <span className="text-violet-400 font-mono text-base font-bold">&lt;/&gt;</span>
+              <span className="text-teal-400 font-mono text-base font-bold">&lt;/&gt;</span>
               <span className="font-extrabold text-white">Arnob</span>
             </a>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-sm mx-auto sm:mx-0">
@@ -55,7 +55,7 @@ export default function Footer() {
                   <a
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className="hover:text-violet-400 transition-colors py-1 inline-block min-h-[32px] flex items-center justify-center sm:justify-start"
+                    className="hover:text-teal-400 transition-colors py-1 inline-block min-h-[32px] flex items-center justify-center sm:justify-start"
                   >
                     {link.label}
                   </a>
@@ -74,7 +74,7 @@ export default function Footer() {
                 href={personal.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-violet-300 transition-colors min-h-[32px]"
+                className="inline-flex items-center gap-2 hover:text-teal-300 transition-colors min-h-[32px]"
               >
                 <span>GitHub Profile</span>
                 <span className="text-zinc-600 font-mono text-[10px]">↗</span>
@@ -83,7 +83,7 @@ export default function Footer() {
                 href={personal.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors min-h-[32px]"
+                className="inline-flex items-center gap-2 hover:text-indigo-300 transition-colors min-h-[32px]"
               >
                 <span>LinkedIn Profile</span>
                 <span className="text-zinc-600 font-mono text-[10px]">↗</span>
@@ -107,9 +107,9 @@ export default function Footer() {
 
           <p className="flex items-center gap-1.5 justify-center">
             <span>Built with</span>
-            <span className="text-violet-400 font-medium">Next.js 16</span>
+            <span className="text-teal-400 font-medium">Next.js 16</span>
             <span>&amp;</span>
-            <span className="text-cyan-400 font-medium">Tailwind CSS v4</span>
+            <span className="text-indigo-400 font-medium">Tailwind CSS v4</span>
           </p>
         </div>
       </div>

@@ -2,37 +2,32 @@
 
 /**
  * ProjectsSection.jsx
- * Fully responsive Featured Projects section:
- * - Mobile: 1 full-width card per row
- * - Tablet & Desktop: 2-column spacious grid (sm:grid-cols-2)
- * - Fluid typography and comfortable spacing
+ * Two-column grid of project windows; the second column is offset on large
+ * screens so the grid reads as a staggered gallery.
  */
 
 import projects from "@/data/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function ProjectsSection() {
   return (
     <div className="w-full">
-      {/* Section Header */}
-      <div className="mb-8 sm:mb-12 text-center lg:text-left">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold text-violet-300 mb-3">
-          My Projects
-        </span>
-        <h2 className="fluid-section-heading font-extrabold text-white tracking-tight">
-          Featured Projects
-        </h2>
-        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#A1A1AA] max-w-2xl mx-auto lg:mx-0">
-          A showcase of practical web applications and tools engineered for performance, clean architecture, and responsive user experiences.
-        </p>
-      </div>
+      <SectionHeading
+        index="04"
+        label="Projects"
+        title="Things I've built and shipped."
+        subtitle="Every one of these is live. Open them, click around, read the code."
+      />
 
-      {/* Responsive Grid: 1 col on mobile, 2 cols on tablet & desktop */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 w-full">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+      <div className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-x-10 md:gap-y-16">
+        {projects.map((project, i) => (
+          <div key={project.id} className={i % 2 === 1 ? "md:translate-y-16" : undefined}>
+            <ProjectCard project={project} index={i} />
+          </div>
         ))}
       </div>
+      <div className="hidden md:block md:h-16" aria-hidden="true" />
     </div>
   );
 }

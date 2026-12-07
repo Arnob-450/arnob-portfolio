@@ -2,13 +2,8 @@
 
 /**
  * ProfileImage.jsx
- * Professional, fully responsive profile portrait:
- * - Displays the verified photograph (/images/profile/arnob.jpg) in a balanced circular frame
- * - Sized approximately 150-180px on standard mobile screens (w-40 h-40 to xs:w-44 xs:h-44)
- * - Retains full desktop proportions (lg:w-80 lg:h-80 xl:w-92 xl:h-92)
- * - Subtle violet gradient ring with soft ambient glow behind the portrait
- * - Centered horizontally with aspect-ratio: 1/1 and object-fit: cover
- * - Live status badge with emerald pulse indicator
+ * Portrait in a rounded-square frame with a thin signal ring and corner ticks,
+ * like a node selected in the network behind it.
  */
 
 import { useState } from "react";
@@ -22,64 +17,39 @@ export default function ProfileImage({ className, isMobile = false, priority = t
   const imageAlt = personal.profileImage?.alt || `${personal.name} profile photo`;
 
   return (
-    <div className={cn("relative flex items-center justify-center select-none", className)}>
-      {/* Ambient background glow behind portrait */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute rounded-full bg-gradient-to-tr from-violet-600/35 via-purple-600/20 to-cyan-400/25 animate-pulse-glow",
-          isMobile
-            ? "-inset-2 blur-lg opacity-85"
-            : "-inset-2 sm:-inset-4 blur-xl sm:blur-2xl opacity-90"
-        )}
-      />
-
-      {/* Outer gradient border ring */}
+    <div className={cn("relative select-none", className)}>
       <div
         className={cn(
-          "relative rounded-full p-1 bg-gradient-to-b from-violet-500/60 via-purple-500/30 to-cyan-400/50 shadow-2xl shadow-violet-950/50 aspect-square",
-          isMobile
-            ? "h-40 w-40 xs:h-44 xs:w-44"
-            : "h-60 w-60 md:h-72 md:w-72 lg:h-80 lg:w-80 xl:h-92 xl:w-92"
+          "relative aspect-square",
+          isMobile ? "h-44 w-44" : "h-72 w-72 xl:h-80 xl:w-80"
         )}
       >
-        {/* Inner image container with circular crop and subtle violet border */}
-        <div className="relative h-full w-full rounded-full overflow-hidden border-2 border-violet-500/40 bg-[#08090D] aspect-square">
+        {/* glow */}
+        <div aria-hidden="true" className="absolute -inset-6 rounded-[2.5rem] bg-signal/10 blur-3xl" />
+
+        {/* corner ticks */}
+        {["-top-2 -left-2 border-t border-l", "-top-2 -right-2 border-t border-r", "-bottom-2 -left-2 border-b border-l", "-bottom-2 -right-2 border-b border-r"].map(
+          (pos) => (
+            <span key={pos} aria-hidden="true" className={cn("absolute h-5 w-5 border-signal/70", pos)} />
+          )
+        )}
+
+        <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] border border-signal/30 bg-surface">
           {!hasError ? (
             <Image
               src={imageSrc}
               alt={imageAlt}
               fill
-              sizes={
-                isMobile
-                  ? "(max-width: 480px) 176px, 180px"
-                  : "(max-width: 1024px) 288px, 368px"
-              }
+              sizes={isMobile ? "176px" : "(max-width: 1280px) 288px, 320px"}
               priority={priority}
-              className="object-cover object-[center_30%] transition-transform duration-500 hover:scale-105"
+              className="object-cover object-[center_30%]"
               onError={() => setHasError(true)}
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-zinc-900 p-4 text-center text-zinc-400">
-              <div className="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-300 text-lg sm:text-xl font-bold mb-1 sm:mb-2">
-                TA
-              </div>
-              <p className="text-xs font-medium text-zinc-200">{personal.name}</p>
+            <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold text-signal">
+              TA
             </div>
           )}
-        </div>
-
-        {/* Status Pill Badge */}
-        <div
-          className={cn(
-            "absolute flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0E101D]/95 text-zinc-200 shadow-xl backdrop-blur-md whitespace-nowrap",
-            isMobile
-              ? "-bottom-1.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 text-[9px]"
-              : "-bottom-1.5 sm:bottom-2 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-2 px-3 py-1 text-[10px] sm:text-xs"
-          )}
-        >
-          <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-medium">Software Engineering</span>
         </div>
       </div>
     </div>

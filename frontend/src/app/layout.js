@@ -1,9 +1,31 @@
+import { Bricolage_Grotesque, Manrope, JetBrains_Mono } from "next/font/google";
+import NetworkBackground from "@/components/effects/NetworkBackground";
+import CommandPalette from "@/components/effects/CommandPalette";
 import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#0A0F1F",
 };
 
 export const metadata = {
@@ -27,30 +49,25 @@ export const metadata = {
       { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased scroll-smooth">
-      <body className="min-h-full flex flex-col bg-[#08090D] text-[#F5F5F7] selection:bg-violet-600/40 selection:text-white overflow-x-hidden relative">
-        {/* Layered Cosmic Atmosphere Background (Fixed at z-0, always visibly luminous) */}
-        <div className="cosmic-ambient-background" aria-hidden="true">
-          <div className="cosmic-grid-pattern" />
-          <div className="cosmic-orb-violet-hero" />
-          <div className="cosmic-orb-cyan-hero" />
-          <div className="cosmic-orb-mid-violet" />
-          <div className="cosmic-orb-lower-cyan" />
-          <div className="cosmic-orb-bottom-violet" />
-        </div>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased scroll-smooth`}
+    >
+      <body className="min-h-full flex flex-col bg-ink text-[#E8ECF7] overflow-x-hidden relative">
+        {/* Interactive request-network background (fixed, behind everything) */}
+        <div className="ink-vignette" aria-hidden="true" />
+        <NetworkBackground />
 
-        {/* Foreground Content Stack (z-10 above ambient background) */}
-        <div className="relative z-10 flex flex-col min-h-screen">
-          {children}
-        </div>
+        <div className="relative z-10 flex flex-col min-h-screen">{children}</div>
+
+        {/* Ctrl/⌘ + K command palette */}
+        <CommandPalette />
       </body>
     </html>
   );

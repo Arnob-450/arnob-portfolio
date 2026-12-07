@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
  */
 export default function Badge({ color = "purple", className, children }) {
   const colorMap = {
-    purple: "bg-violet-500/15 text-violet-300 border-violet-500/30",
-    cyan:   "bg-cyan-400/15 text-cyan-300 border-cyan-400/30",
+    purple: "bg-teal-500/15 text-teal-300 border-teal-500/30",
+    cyan:   "bg-indigo-400/15 text-indigo-300 border-indigo-400/30",
     zinc:   "bg-zinc-700/50 text-zinc-300 border-zinc-600/50",
   };
 

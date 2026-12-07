@@ -12,6 +12,7 @@
 import { useState } from "react";
 import personal from "@/data/personal";
 import Button from "@/components/ui/Button";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -120,30 +121,24 @@ export default function ContactSection() {
 
   return (
     <div className="w-full">
-      {/* Section Header */}
-      <div className="mb-8 sm:mb-12 text-center lg:text-left">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold text-violet-300 mb-3">
-          ✉ Contact Me
-        </span>
-        <h2 className="fluid-section-heading font-extrabold text-white tracking-tight">
-          Get In Touch
-        </h2>
-        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#A1A1AA] max-w-2xl mx-auto lg:mx-0">
-          Interested in collaborating or have a question? Leave a message or reach out directly.
-        </p>
-      </div>
+      <SectionHeading
+        index="08"
+        label="Contact"
+        title="Let's build something."
+        subtitle="Have a project, a question or an opportunity? Send a message and I'll reply by email."
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start w-full">
         {/* Left Column: Direct Contact Info & Socials */}
         <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5 w-full">
           {/* Direct Email Card */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0E101D]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl hover:border-violet-500/30 transition-colors w-full">
+          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0F1629]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl hover:border-teal-500/30 transition-colors w-full">
             <div className="flex items-center gap-3 mb-2">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 border border-violet-500/30 text-violet-400">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400">
                 ✉️
               </span>
               <div>
-                <h4 className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                <h4 className="text-xs text-slate-400 font-semibold">
                   Direct Email
                 </h4>
                 <p className="text-sm font-semibold text-white">Send a note anytime</p>
@@ -151,20 +146,20 @@ export default function ContactSection() {
             </div>
             <a
               href={`mailto:${personal.contact.email}`}
-              className="mt-2 inline-block text-xs sm:text-sm text-cyan-400 hover:text-cyan-300 font-medium break-all transition-colors"
+              className="mt-2 inline-block text-xs sm:text-sm text-indigo-400 hover:text-indigo-300 font-medium break-all transition-colors"
             >
               {personal.contact.email}
             </a>
           </div>
 
           {/* University & Location Card */}
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0E101D]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl hover:border-violet-500/30 transition-colors w-full">
+          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0F1629]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl hover:border-teal-500/30 transition-colors w-full">
             <div className="flex items-center gap-3 mb-2">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
                 📍
               </span>
               <div>
-                <h4 className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                <h4 className="text-xs text-slate-400 font-semibold">
                   Location &amp; Institution
                 </h4>
                 <p className="text-sm font-semibold text-white">{personal.contact.location}</p>
@@ -176,8 +171,8 @@ export default function ContactSection() {
           </div>
 
           {/* Social Links Card */}
-          <div className="sm:col-span-2 lg:col-span-1 rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0E101D]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl hover:border-violet-500/30 transition-colors w-full">
-            <h4 className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-3">
+          <div className="sm:col-span-2 lg:col-span-1 rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0F1629]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl hover:border-teal-500/30 transition-colors w-full">
+            <h4 className="text-xs text-slate-400 font-semibold mb-3">
               Professional Profiles
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
@@ -185,10 +180,10 @@ export default function ContactSection() {
                 href={personal.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-[#121424] text-xs text-slate-300 hover:text-white hover:border-violet-500/40 transition-colors min-h-[44px]"
+                className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-[#0E1528] text-xs text-slate-300 hover:text-white hover:border-teal-500/40 transition-colors min-h-[44px]"
               >
                 <span className="flex items-center gap-2">
-                  <svg className="h-4 w-4 text-violet-400" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4 text-teal-400" fill="currentColor" viewBox="0 0 24 24">
                     <path
                       fillRule="evenodd"
                       clipRule="evenodd"
@@ -204,10 +199,10 @@ export default function ContactSection() {
                 href={personal.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-[#121424] text-xs text-slate-300 hover:text-white hover:border-cyan-500/40 transition-colors min-h-[44px]"
+                className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-[#0E1528] text-xs text-slate-300 hover:text-white hover:border-indigo-500/40 transition-colors min-h-[44px]"
               >
                 <span className="flex items-center gap-2">
-                  <svg className="h-4 w-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                   </svg>
                   <span>LinkedIn Profile</span>
@@ -220,12 +215,12 @@ export default function ContactSection() {
 
         {/* Right Column: Contact Form */}
         <div className="lg:col-span-7 w-full">
-          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0E101D]/90 p-5 sm:p-8 backdrop-blur-xl shadow-2xl hover:border-violet-500/30 transition-all w-full">
+          <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0F1629]/90 p-5 sm:p-8 backdrop-blur-xl shadow-2xl hover:border-teal-500/30 transition-all w-full">
             <div className="mb-6">
               <h3 className="text-lg sm:text-xl font-bold text-white">Send a Message</h3>
               <p className="text-xs sm:text-sm text-slate-400 mt-1">
                 Fill out the form below. All fields marked with{" "}
-                <span className="text-violet-400 font-semibold">*</span> are required.
+                <span className="text-teal-400 font-semibold">*</span> are required.
               </p>
             </div>
 
@@ -281,9 +276,9 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-300 mb-1.5"
                 >
-                  Your Name <span className="text-violet-400">*</span>
+                  Your Name <span className="text-teal-400">*</span>
                 </label>
                 <input
                   id="contact-name"
@@ -294,10 +289,10 @@ export default function ContactSection() {
                   onChange={handleChange}
                   placeholder="e.g. John Doe"
                   disabled={isSubmitting}
-                  className={`w-full rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 min-h-[44px] focus:ring-2 focus:ring-violet-500/30 ${
+                  className={`w-full rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 min-h-[44px] focus:ring-2 focus:ring-teal-500/30 ${
                     errors.name
                       ? "border-rose-500/80 focus:border-rose-500"
-                      : "border-zinc-800 focus:border-violet-500"
+                      : "border-zinc-800 focus:border-teal-500"
                   }`}
                 />
                 {errors.name && (
@@ -311,9 +306,9 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-300 mb-1.5"
                 >
-                  Your Email <span className="text-violet-400">*</span>
+                  Your Email <span className="text-teal-400">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -324,10 +319,10 @@ export default function ContactSection() {
                   onChange={handleChange}
                   placeholder="e.g. john@example.com"
                   disabled={isSubmitting}
-                  className={`w-full rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 min-h-[44px] focus:ring-2 focus:ring-violet-500/30 ${
+                  className={`w-full rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 min-h-[44px] focus:ring-2 focus:ring-teal-500/30 ${
                     errors.email
                       ? "border-rose-500/80 focus:border-rose-500"
-                      : "border-zinc-800 focus:border-violet-500"
+                      : "border-zinc-800 focus:border-teal-500"
                   }`}
                 />
                 {errors.email && (
@@ -341,9 +336,9 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-300 mb-1.5"
                 >
-                  Subject <span className="text-violet-400">*</span>
+                  Subject <span className="text-teal-400">*</span>
                 </label>
                 <input
                   id="contact-subject"
@@ -354,10 +349,10 @@ export default function ContactSection() {
                   onChange={handleChange}
                   placeholder="e.g. Project Inquiry or Collaboration"
                   disabled={isSubmitting}
-                  className={`w-full rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 min-h-[44px] focus:ring-2 focus:ring-violet-500/30 ${
+                  className={`w-full rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 min-h-[44px] focus:ring-2 focus:ring-teal-500/30 ${
                     errors.subject
                       ? "border-rose-500/80 focus:border-rose-500"
-                      : "border-zinc-800 focus:border-violet-500"
+                      : "border-zinc-800 focus:border-teal-500"
                   }`}
                 />
                 {errors.subject && (
@@ -371,9 +366,9 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-300 mb-1.5"
                 >
-                  Message <span className="text-violet-400">*</span>
+                  Message <span className="text-teal-400">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -384,10 +379,10 @@ export default function ContactSection() {
                   onChange={handleChange}
                   placeholder="Write your message here..."
                   disabled={isSubmitting}
-                  className={`w-full resize-none rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 focus:ring-2 focus:ring-violet-500/30 ${
+                  className={`w-full resize-none rounded-xl border px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 bg-zinc-950/70 outline-none transition-all duration-200 focus:ring-2 focus:ring-teal-500/30 ${
                     errors.message
                       ? "border-rose-500/80 focus:border-rose-500"
-                      : "border-zinc-800 focus:border-violet-500"
+                      : "border-zinc-800 focus:border-teal-500"
                   }`}
                 />
                 {errors.message && (

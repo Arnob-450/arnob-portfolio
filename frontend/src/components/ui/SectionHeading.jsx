@@ -1,47 +1,35 @@
 /**
  * SectionHeading.jsx
- * Consistent section title + optional subtitle used by every page section.
+ * Shared heading for every section: a small numbered index (the page reads
+ * top-to-bottom as a sequence), a large display title and an optional intro.
+ *
+ * `accent` renders part of the title in the signal gradient.
  */
 
 import { cn } from "@/lib/utils";
 
-/**
- * @param {object} props
- * @param {string} props.title
- * @param {string} [props.subtitle]
- * @param {"left"|"center"} [props.align="center"]
- * @param {string} [props.className]
- */
-export default function SectionHeading({
-  title,
-  subtitle,
-  align = "center",
-  className,
-}) {
+export default function SectionHeading({ index, label, title, accent, subtitle, className }) {
   return (
-    <div
-      className={cn(
-        "mb-12",
-        align === "center" ? "text-center" : "text-left",
-        className
-      )}
-    >
-      <h2 className="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
-        {title}
-        <span className="ml-1 text-violet-500">.</span>
-      </h2>
-      {subtitle && (
-        <p className="mt-3 text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          {subtitle}
+    <div className={cn("mb-10 sm:mb-14 max-w-3xl", className)}>
+      {(index || label) && (
+        <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-[13px] text-periwinkle/80">
+          {index && <span className="text-signal">{index}</span>}
+          {index && label && <span aria-hidden="true" className="h-px w-8 bg-periwinkle/40" />}
+          {label && <span>{label}</span>}
         </p>
       )}
-      {/* decorative underline */}
-      <div
-        className={cn(
-          "mt-4 h-0.5 w-16 rounded bg-gradient-to-r from-violet-500 to-cyan-400",
-          align === "center" ? "mx-auto" : "ml-0"
+      <h2 className="fluid-section-heading font-bold text-white">
+        {title}
+        {accent && (
+          <>
+            {" "}
+            <span className="text-gradient-signal">{accent}</span>
+          </>
         )}
-      />
+      </h2>
+      {subtitle && (
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted max-w-2xl">{subtitle}</p>
+      )}
     </div>
   );
 }
